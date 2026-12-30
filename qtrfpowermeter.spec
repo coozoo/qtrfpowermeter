@@ -16,7 +16,11 @@ Source0: https://github.com/coozoo/qtrfpowermeter/archive/main.zip#/%{name}-%{ve
 License: MIT
 Url: https://github.com/coozoo/qtrfpowermeter
 
-%if 0%{?fedora} || 0%{?rhel_version} || 0%{?centos_version}
+# Fedora's packages and steps for every system but openSUSE and Mageia: RHEL, CentOS and
+# openEuler define none of the fedora, rhel_version, centos_version macros (the last two are
+# openSUSE's build service's; RHEL's own is rhel), so on them nothing was built and the package
+# came out empty
+%if !0%{?suse_version} && !0%{?sle_version} && !0%{?mageia} && !0%{?mdkversion}
 BuildRequires: qt6-qtbase-devel >= 6.2
 BuildRequires: qt6-linguist >= 6.2
 BuildRequires: qt6-qtserialport-devel >= 6.2
@@ -62,7 +66,7 @@ Allows on fly visualization, build charts of measured power and log data in csv 
 %build
 # don't know maybe it's stupid me but lrelease in qt looks like runs after make file generation as result automatic file list inside qmake doesn't work
 # so what I need just run it twice...
-%if 0%{?fedora} || 0%{?rhel_version} || 0%{?centos_version}
+%if !0%{?suse_version} && !0%{?sle_version} && !0%{?mageia} && !0%{?mdkversion}
     qmake6
     make
     qmake6
@@ -82,7 +86,7 @@ Allows on fly visualization, build charts of measured power and log data in csv 
 %endif
 
 %install
-%if 0%{?fedora} || 0%{?rhel_version} || 0%{?centos_version} || 0%{?mageia} || 0%{?mdkversion}
+%if !0%{?suse_version} && !0%{?sle_version}
     make INSTALL_ROOT=%{buildroot} -j$(nproc) install
     desktop-file-install \
         --dir=%{buildroot}%{_datadir}/applications \
@@ -104,7 +108,7 @@ Allows on fly visualization, build charts of measured power and log data in csv 
 %endif
 
 %files
-%if 0%{?fedora} || 0%{?rhel_version} || 0%{?centos_version} || 0%{?mageia} || 0%{?mdkversion}
+%if !0%{?suse_version} && !0%{?sle_version}
     %{_bindir}/*
     %{_datadir}/*
 %endif
